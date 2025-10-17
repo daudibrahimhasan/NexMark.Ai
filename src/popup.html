@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexMark.AI - Smart Bookmark Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Animated Background Elements -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Main Container -->
+  <div class="popup-container">
+    
+    <!-- Header -->
+    <header class="popup-header">
+      <h1 class="brand-name">NexMark.AI</h1>
+      <p class="brand-tagline">Smart bookmark management</p>
+    </header>
+
+    <!-- Stats Row -->
+    <section class="stats-row">
+      <!-- Left: Total & Analyzed -->
+      <article class="stat-card stat-card-primary">
+        <div class="sparkle sparkle-1"></div>
+        <div class="sparkle sparkle-2"></div>
+        <div class="sparkle sparkle-3"></div>
+        
+        <div class="stat-item">
+          <span class="stat-label">Total</span>
+          <span class="stat-value" id="totalCount">0</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-label">Analyzed</span>
+          <span class="stat-value" id="analyzedCount">0</span>
+        </div>
+      </article>
+
+      <!-- Right: Recent Added -->
+      <article class="stat-card stat-card-recent">
+        <h3 class="recent-label">Recent Added</h3>
+        <div class="recent-item" id="recentItem">
+          <div class="recent-favicon" id="recentFavicon">
+            <div class="favicon-placeholder">📚</div>
+          </div>
+          <div class="recent-content">
+            <div class="recent-title" id="recentTitle">Loading...</div>
+            <div class="recent-domain" id="recentDomain">—</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Quick Stats Bar -->
+    <section class="quick-stats">
+      <div class="quick-stat-item">
+        <span class="quick-stat-icon">📅</span>
+        <span class="quick-stat-text" id="peakDay">Peak: —</span>
+      </div>
+      <div class="quick-stat-item">
+        <span class="quick-stat-icon">📈</span>
+        <span class="quick-stat-text" id="thisWeek">This Week: +0</span>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="action-buttons">
+      <button class="btn btn-categorize" id="categorizeBtn" aria-label="Categorize new bookmarks">
+        <img src="https://cdn-icons-png.flaticon.com/128/4712/4712109.png" alt="AI" class="btn-icon">
+        <span>Categorize</span>
+      </button>
+      
+      <button class="btn btn-dashboard" id="dashboardBtn" aria-label="Open dashboard">
+        <img src="https://cdn-icons-png.flaticon.com/128/2991/2991148.png" alt="Dashboard" class="btn-icon">
+        <span>Dashboard</span>
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <p class="footer-label">Connect with us</p>
+      <div class="social-icons">
+        <a href="mailto:daudibrahimhassan@gmail.com" class="social-icon social-email" aria-label="Email" target="_blank" rel="noopener">
+          <img src="https://cdn-icons-png.flaticon.com/128/732/732200.png" alt="Email">
+        </a>
+        <a href="https://github.com/yourusername" class="social-icon social-github" aria-label="GitHub" target="_blank" rel="noopener">
+          <img src="https://cdn-icons-png.flaticon.com/128/733/733553.png" alt="GitHub">
+        </a>
+        <a href="https://linkedin.com/in/yourprofile" class="social-icon social-linkedin" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <img src="https://cdn-icons-png.flaticon.com/128/174/174857.png" alt="LinkedIn">
+        </a>
+      </div>
+      <p class="footer-credit">Made with ❤️ by <strong>Daud Ibrahim Hassan</strong></p>
+    </footer>
+
+  </div>
+
+  <!-- Progress Overlay -->
+  <aside class="progress-overlay hidden" id="progressOverlay">
+    <div class="progress-content">
+      <div class="progress-spinner"></div>
+      <p class="progress-text" id="progressText">Processing...</p>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <aside class="toast hidden" id="toast" role="alert">
+    <span id="toastText"></span>
+  </aside>
+
+  <script src="popup.js"></script>
+</body>
+</html>

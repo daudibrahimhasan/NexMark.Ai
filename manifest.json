@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "NexMark Ai",
+  "version": "1.0.0",
+  "description": "Organize bookmarks with AI - categorize, summarize, and score importance",
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "assets/icons/16.png",
+      "48": "assets/icons/48.png",
+      "128": "assets/icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/16.png",
+    "48": "assets/icons/48.png",
+    "128": "assets/icons/128.png"
+  }
+}

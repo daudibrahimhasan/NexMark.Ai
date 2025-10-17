@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmark Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <!-- Navigation Bar (disappears on scroll) -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-content">
+    <div class="navbar-left">
+      <h1 class="navbar-title">📚 Bookmarks</h1>
+    </div>
+    <div class="navbar-right">
+      <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="🔍 Search..." 
+        class="navbar-search" 
+        aria-label="Search bookmarks" 
+        title="Search bookmarks"
+      >
+
+      <select 
+        id="categoryFilter" 
+        class="navbar-select" 
+        aria-label="Category filter" 
+        title="Category filter"
+      >
+        <option value="all">All Categories</option>
+      </select>
+
+      <select 
+        id="priorityFilter" 
+        class="navbar-select" 
+        aria-label="Priority filter" 
+        title="Priority filter"
+      >
+        <option value="all">All Priority</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+
+      <select 
+        id="sourceFilter" 
+        class="navbar-select" 
+        aria-label="Source filter" 
+        title="Source filter"
+      >
+        <option value="all">All Sources</option>
+      </select>
+
+      <select 
+        id="sortSelect" 
+        class="navbar-select" 
+        aria-label="Sort bookmarks" 
+        title="Sort bookmarks"
+      >
+        <option value="importance">Sort: Priority</option>
+        <option value="title">Sort: Title</option>
+        <option value="category">Sort: Category</option>
+        <option value="date">Sort: Date</option>
+      </select>
+
+      <button 
+        id="darkModeToggle" 
+        class="navbar-btn" 
+        aria-label="Toggle dark mode" 
+        title="Toggle dark mode"
+      >🌙</button>
+    </div>
+  </div>
+</nav>
+
+  
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Analytics Bar -->
+    <div class="analytics-bar">
+      <div class="analytics-item">
+        <span class="analytics-value" id="totalCount">0</span>
+        <span class="analytics-label">Total</span>
+      </div>
+      <div class="analytics-item">
+        <span class="analytics-value" id="categoryCount">0</span>
+        <span class="analytics-label">Categories</span>
+      </div>
+      <div class="analytics-item">
+        <span class="analytics-value" id="topSource">-</span>
+        <span class="analytics-label">Top Source</span>
+      </div>
+      <div class="analytics-item analytics-item-wide" id="aboutYouCard">
+        <span class="analytics-label">About You</span>
+        <span class="analytics-description" id="aboutYouText">Analyzing your interests...</span>
+      </div>
+    </div>
+    
+    <!-- Loading -->
+    <div id="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading bookmarks...</p>
+    </div>
+    
+    <!-- Bookmarks Stack -->
+    <div class="bookmark-stack" id="bookmarkStack"></div>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="footer-bar">
+    <p>Made with ❤️ by Daud Ibrahim Hassan</p>
+  </footer>
+  
+  <script src="dashboard.js"></script>
+</body>
+</html>
